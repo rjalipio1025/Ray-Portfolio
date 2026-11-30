@@ -45,7 +45,7 @@ export function Timeline({ roles }: { roles: ExperienceRole[] }) {
       <m.span
         aria-hidden="true"
         style={{ scaleY: reduced ? 1 : progress }}
-        className="absolute top-2 bottom-2 left-[0.3125rem] w-px origin-top bg-gradient-to-b from-accent via-accent to-cyan md:left-[calc(10.5rem+1.5rem)]"
+        className="absolute top-2 bottom-2 left-[0.3125rem] w-px origin-top bg-accent md:left-[calc(10.5rem+1.5rem)]"
       />
 
       <ol ref={listRef} className="space-y-16 sm:space-y-20">
@@ -81,14 +81,14 @@ export function Timeline({ roles }: { roles: ExperienceRole[] }) {
               <span
                 aria-hidden="true"
                 className={cn(
-                  "absolute top-3 left-0 size-[0.6875rem] border transition-[background-color,border-color,box-shadow] duration-500 md:relative md:top-auto md:left-auto md:mt-3 md:justify-self-center",
-                  on ? "border-accent bg-accent shadow-[0_0_0_5px_var(--accent-soft)]" : "border-line-strong bg-bg",
+                  "absolute top-3 left-0 size-[0.6875rem] border transition-[background-color,border-color] duration-500 md:relative md:top-auto md:left-auto md:mt-3 md:justify-self-center",
+                  on ? "border-accent bg-accent" : "border-line-strong bg-bg",
                 )}
               />
 
               {/* Role */}
               <div data-reveal="right" className="min-w-0 md:pl-4">
-                <p className="text-[clamp(1.5rem,1.25rem+0.9vw,2rem)] leading-tight font-semibold tracking-[-0.03em] text-fg">
+                <p className="text-[clamp(1.5rem,1.25rem+0.9vw,2rem)] leading-tight font-medium tracking-[-0.02em] text-fg">
                   {role.company}
                 </p>
                 <h3 className="mt-1 text-lg font-normal text-fg-muted">{role.title}</h3>
@@ -97,7 +97,7 @@ export function Timeline({ roles }: { roles: ExperienceRole[] }) {
                 <ol className="mt-6 grid gap-x-8 gap-y-4 border-t border-line pt-5 sm:grid-cols-3" aria-label="Key accomplishments">
                   {role.highlights.map((h, i) => (
                     <li key={h} className="text-[0.9375rem] leading-snug text-fg-muted">
-                      <span aria-hidden="true" className="meta mb-1.5 block text-accent">
+                      <span aria-hidden="true" className="meta tabular mb-1.5 block text-fg-subtle">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {h}
@@ -158,8 +158,7 @@ export function Timeline({ roles }: { roles: ExperienceRole[] }) {
             aria-hidden="true"
             className="absolute top-1 left-0 grid size-[0.6875rem] place-items-center md:relative md:top-auto md:left-auto md:mt-1.5 md:justify-self-center"
           >
-            <span className="animate-ping-slow absolute inset-0 bg-accent" />
-            <span className="relative size-[0.6875rem] bg-accent" />
+            <span className="size-[0.6875rem] bg-accent" />
           </span>
           <p className="max-w-[52ch] text-lg leading-snug text-fg md:pl-4" data-reveal="right">
             {presentNote}

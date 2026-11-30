@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Props = {
-  /** Figure label, e.g. "FIG. 02 — SYSTEM MAP". */
+  /** Figure label, e.g. "System map". */
   label?: ReactNode;
   /** Right-hand metadata in the caption bar. */
   meta?: ReactNode;
@@ -12,7 +12,7 @@ type Props = {
   bodyClassName?: string;
 };
 
-/** Schematic frame: hairline border, corner registration ticks, mono caption bar. */
+/** Frame: a raised surface with a hairline border and a quiet caption bar. */
 export function Frame({ label, meta, footer, children, className, bodyClassName }: Props) {
   return (
     <figure className={cn("frame", className)}>

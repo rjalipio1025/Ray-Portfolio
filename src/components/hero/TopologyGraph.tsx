@@ -59,8 +59,8 @@ function randomJourney() {
 
 /**
  * Hero visualization: six layers between a person and their work, linked by
- * orthogonal "bus" routes. Pulses travel illustrative sign-in journeys; hover,
- * focus or tap a node to brighten it, trace its links and read what it does.
+ * orthogonal "bus" routes. On load, pulses trace a few sign-in journeys and
+ * then rest; hover, focus or tap a node to trace its links and read what it does.
  */
 export function TopologyGraph() {
   const canvasRef = useRef<HTMLDivElement>(null);
@@ -163,17 +163,9 @@ export function TopologyGraph() {
 
   return (
     <Frame
-      label="FIG. 01 — Access topology"
-      meta={`${topologyLayers.length} layers · ${topologyNodes.length} nodes · ${topologyEdges.length} links`}
-      footer={
-        <>
-          <span className="flex items-center gap-2">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-cyan shadow-[0_0_8px_var(--cyan)]" />
-            Pulses illustrate sign-in traffic
-          </span>
-          <span>Hover, tap or tab to inspect</span>
-        </>
-      }
+      label="Access topology"
+      meta={`${topologyLayers.length} layers · ${topologyNodes.length} systems`}
+      footer={<span>Hover, tap or tab to a system to trace its connections</span>}
     >
       <div
         ref={canvasRef}
@@ -185,18 +177,15 @@ export function TopologyGraph() {
         }}
         data-active={activeId ? "" : undefined}
         data-paused={visible ? undefined : ""}
-        className="spotlight relative mx-4 my-2 overflow-hidden select-none sm:mx-6"
+        className="relative mx-4 my-2 overflow-hidden select-none sm:mx-6"
         style={{ height: HEIGHT }}
       >
-        <div aria-hidden="true" className="diagram-grid depth-layer pointer-events-none absolute -inset-3 opacity-70" />
-
         {/* Links: drawn in a 1000-wide space so they render on the server too. */}
         <svg
           aria-hidden="true"
-          className="animate-unclip pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+          className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
           viewBox={`0 0 1000 ${HEIGHT}`}
           preserveAspectRatio="none"
-          style={{ ["--d" as string]: "250ms" }}
         >
           {edgePaths.map((e) => (
             <path
@@ -229,7 +218,7 @@ export function TopologyGraph() {
           <p
             key={layer.id}
             aria-hidden="true"
-            className="meta pointer-events-none absolute left-0 z-10 bg-surface pr-1.5 text-[0.625rem] leading-3 text-fg-subtle"
+            className="meta pointer-events-none absolute left-0 z-10 bg-surface pr-1.5 text-[0.6875rem] leading-3 text-fg-subtle"
             style={{ top: TOP + li * STEP - 39 }}
           >
             <span className="text-accent">L{li}</span> · {layer.label}
@@ -260,9 +249,9 @@ export function TopologyGraph() {
               onBlur={() => setHovered(null)}
               onClick={() => setPinned((p) => (p === node.id ? null : node.id))}
               className={cn(
-                "group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[3px] border bg-surface px-2.5 py-1.5 text-left whitespace-nowrap transition-[opacity,border-color,box-shadow] duration-200",
+                "group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[3px] border bg-surface px-2.5 py-1.5 text-left whitespace-nowrap transition-[opacity,border-color,background-color] duration-200",
                 "border-line-strong hover:border-fg-subtle",
-                "data-[state=active]:border-accent data-[state=active]:shadow-[0_0_0_3px_var(--accent-soft),0_0_24px_-6px_var(--accent)]",
+                "data-[state=active]:border-accent data-[state=active]:bg-surface-2",
                 "data-[state=dim]:opacity-40",
               )}
               style={{ left: `${node.x}%`, top: yOf(node) }}
@@ -279,7 +268,7 @@ export function TopologyGraph() {
               )}
               <span className="flex flex-col">
                 <span className="text-[0.78rem] leading-none font-medium text-fg">{node.label}</span>
-                <span className="meta mt-1 text-[0.5625rem] leading-none text-fg-subtle">{node.role}</span>
+                <span className="meta mt-1 text-[0.6875rem] leading-none text-fg-subtle">{node.role}</span>
               </span>
               <span id={`topo-d-${node.id}`} hidden>
                 {layerLabel} layer. {node.description}
@@ -298,7 +287,7 @@ export function TopologyGraph() {
               <p className="meta text-accent">
                 L{detailLayer} · {topologyLayers[detailLayer]?.label}
               </p>
-              <p className="eyebrow mt-1.5 text-fg">
+              <p className="mt-1.5 text-sm font-medium text-fg">
                 {detail.label} <span className="text-fg-subtle">· {detail.role}</span>
               </p>
               <p className="mt-1.5 text-[0.8125rem] leading-snug text-fg-muted">{detail.description}</p>

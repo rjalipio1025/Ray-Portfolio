@@ -4,7 +4,6 @@ import { TopologyGraph } from "@/components/hero/TopologyGraph";
 import { TopologyStack } from "@/components/hero/TopologyStack";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { site } from "@/content/site";
 import { socialLinks } from "@/content/socialLinks";
 import { statistics } from "@/content/statistics";
@@ -31,27 +30,11 @@ const proof = [
 
 export function Hero() {
   return (
-    <section id="top" aria-labelledby="top-title" className="relative overflow-hidden pt-20 pb-12 sm:pt-24 lg:pb-16">
-      <div
-        aria-hidden="true"
-        className="hero-glow pointer-events-none absolute -top-56 right-[-14%] h-[52rem] w-[52rem] max-w-none"
-      />
-
-      <div className="container-page relative">
-        <div className="meta animate-fade hidden items-center gap-3 text-fg-subtle sm:flex" style={delay(0)}>
-          <span className="crosshair" aria-hidden="true" />
-          <span className="text-accent">00</span>
-          <span aria-hidden="true">/</span>
-          <span>Introduction</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-line" />
-          <span>Endpoint · Identity · SaaS · Operations</span>
-          <span className="crosshair" aria-hidden="true" />
-        </div>
-
-        <div className="mt-6 grid items-start gap-10 sm:mt-8 lg:grid-cols-12 lg:gap-10 xl:gap-14">
-          <div className="lg:col-span-5 lg:pt-4">
-            <p className="eyebrow animate-rise flex items-center gap-2.5 text-accent" style={delay(60)}>
-              <span aria-hidden="true" className="size-1.5 bg-accent shadow-[0_0_10px_var(--accent)]" />
+    <section id="top" aria-labelledby="top-title" className="relative pt-24 pb-12 sm:pt-32 lg:pb-16">
+      <div className="container-page">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10 xl:gap-14">
+          <div className="lg:col-span-5">
+            <p className="eyebrow animate-rise text-fg-muted" style={delay(60)}>
               {site.title}
             </p>
 
@@ -67,8 +50,7 @@ export function Hero() {
               className="animate-settle mt-4 max-w-[22ch] text-[clamp(1.35rem,1.1rem+0.9vw,1.85rem)] leading-[1.18] font-medium tracking-[-0.025em] text-balance text-fg-muted"
               style={delay(150)}
             >
-              I keep people, devices, and access{" "}
-              <span className="moving-line relative inline-block text-fg">moving.</span>
+              I keep people, devices, and access <span className="text-fg">moving</span>
             </p>
 
             <p className="animate-settle mt-4 max-w-[34rem] leading-relaxed text-fg-muted" style={delay(200)}>
@@ -76,12 +58,10 @@ export function Hero() {
             </p>
 
             <div className="animate-rise mt-7 flex flex-wrap items-center gap-2.5" style={delay(260)}>
-              <Magnetic>
-                <ButtonLink href="#projects" variant="primary">
-                  View projects
-                  <ArrowRight size={16} aria-hidden="true" className="transition-transform duration-200 group-hover/btn:translate-x-0.5" />
-                </ButtonLink>
-              </Magnetic>
+              <ButtonLink href="#projects" variant="primary">
+                View projects
+                <ArrowRight size={16} aria-hidden="true" />
+              </ButtonLink>
               <ButtonLink href={site.resume.pdf} download={site.resume.filename}>
                 <Download size={16} aria-hidden="true" />
                 Resume

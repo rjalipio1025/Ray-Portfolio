@@ -71,7 +71,7 @@ export function LifecycleWorkflow() {
           />
           <span
             aria-hidden="true"
-            className="absolute top-[3.375rem] z-[5] size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan shadow-[0_0_12px_3px_var(--accent-soft)] transition-[left] duration-700 ease-out-soft"
+            className="absolute top-[3.375rem] z-[5] size-[7px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent transition-[left] duration-700 ease-out-soft"
             style={{ left: `${EDGE + progress}%` }}
           />
           {/* Return loop: asset recovery back to inventory for the next hire */}
@@ -114,9 +114,9 @@ export function LifecycleWorkflow() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "relative z-10 grid size-11 place-items-center border font-mono text-xs transition-[background-color,border-color,color,box-shadow] duration-300",
+                      "relative z-10 grid size-11 place-items-center border font-mono text-xs transition-[background-color,border-color,color] duration-300",
                       selected
-                        ? "border-accent bg-accent text-accent-fg shadow-[0_0_0_6px_var(--accent-soft),0_0_32px_-6px_var(--accent)]"
+                        ? "border-accent bg-accent text-accent-fg"
                         : done
                           ? "border-accent/70 bg-surface text-accent"
                           : "border-line-strong bg-surface text-fg-subtle group-hover:border-fg-subtle group-hover:text-fg",
@@ -150,7 +150,7 @@ export function LifecycleWorkflow() {
               <p className="meta text-accent">
                 Stage {String(index + 1).padStart(2, "0")} / {String(COLS).padStart(2, "0")} · What happens
               </p>
-              <p className="mt-2 text-xl font-semibold tracking-[-0.02em] text-fg">{stage.label}</p>
+              <p className="mt-2 text-xl font-medium text-fg">{stage.label}</p>
               <p className="mt-2 leading-relaxed text-fg-muted">{stage.detail}</p>
             </div>
             <div className="bg-surface p-5 sm:p-6">

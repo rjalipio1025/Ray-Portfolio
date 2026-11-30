@@ -167,3 +167,21 @@ Headline numbers are career-level only (12+ years, 4 roles, 10+ platforms). Clie
 where they are clearly scoped to the current role: the ~600 employees appear in the DOXA entry and "Today…" copy, and
 the ~243 macOS / ~93 Windows device split appears in the Endpoint case study. That split uses blue circles for macOS
 and hatched amber squares for Windows, so it never relies on color alone.
+
+## Revision 3 — polish pass (November 2026)
+
+An "unslop" pass that kept the palette, Geist, the layout, every section and all content, and removed the console
+costume around them.
+
+- **Direction:** calm, exact, dependable. Richness lives in two moments only: the access topology in the hero and
+  the real IT Lifecycle screens in Projects. The signature is the trace, a thin blue line lighting the path from a
+  person to their accounts, devices and apps (hero, its phone version, the lifecycle workflow), and nowhere else.
+- **Removed:** film grain, the page grid and crosses, the diagram grids, hero and contact glows, corner registration
+  ticks, crosshairs, "FIG. 0X" captions, the side rail, cursor spotlight, parallax, magnetic buttons, ping and sweep
+  loops, colored glows on dots, nodes and the primary button, compass labels on the system map, cyan and violet.
+- **Type:** `eyebrow` is a 13px sans section label and `meta` a 12px mono label, both sentence case with normal
+  tracking. Display weight 500. No negative tracking on text under 24px. Nothing under 11px.
+- **Color:** the accent is kept for the primary action, selection, the current role and the trace. Small numbers,
+  tags, markers and tool names use the neutral text roles.
+- **Motion:** every scroll reveal is the same 0.6s fade and 12px rise. The hero trace runs twice when it comes into
+  view and then rests; hover, focus or a tap traces again. Headlines lost their trailing periods.

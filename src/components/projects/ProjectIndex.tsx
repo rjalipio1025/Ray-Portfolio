@@ -35,10 +35,10 @@ export function ProjectIndex({ items }: { items: Item[] }) {
                 onClick={() => setOpen(expanded ? null : project.id)}
                 className="group grid w-full grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-4 py-7 text-left md:grid-cols-[4rem_minmax(0,1.1fr)_minmax(0,1fr)_auto] md:gap-8"
               >
-                <span className="meta text-accent">{number}</span>
+                <span className="meta tabular text-fg-subtle">{number}</span>
                 <span
                   className={cn(
-                    "text-[clamp(1.35rem,1rem+1.1vw,2.1rem)] leading-tight font-semibold tracking-[-0.03em] transition-[color,transform] duration-300 ease-out-soft group-hover:translate-x-1.5",
+                    "text-[clamp(1.35rem,1rem+1.1vw,2.1rem)] leading-tight font-medium tracking-[-0.02em] transition-colors duration-150",
                     expanded ? "text-fg" : "text-fg-muted group-hover:text-fg",
                   )}
                 >
@@ -72,7 +72,7 @@ export function ProjectIndex({ items }: { items: Item[] }) {
                     <div className="lg:col-span-5">
                       <ul className="flex flex-wrap gap-1.5" aria-label="Categories">
                         {project.tags.map((t) => (
-                          <li key={t} className="meta border border-accent/40 px-1.5 py-0.5 text-accent">
+                          <li key={t} className="meta border border-line-strong px-1.5 py-0.5 text-fg-muted">
                             {t}
                           </li>
                         ))}
@@ -81,13 +81,13 @@ export function ProjectIndex({ items }: { items: Item[] }) {
                       <dl className="mt-6 space-y-5">
                         <div>
                           <dt className="meta text-fg-subtle">
-                            <span className="text-accent">01</span> Problem
+                            <span className="tabular">01</span> Problem
                           </dt>
                           <dd className="mt-2 leading-relaxed text-fg-muted">{project.problem}</dd>
                         </div>
                         <div>
                           <dt className="meta text-fg-subtle">
-                            <span className="text-accent">02</span> My contribution
+                            <span className="tabular">02</span> My contribution
                           </dt>
                           <dd className="mt-2 leading-relaxed text-fg-muted">{project.approach}</dd>
                         </div>

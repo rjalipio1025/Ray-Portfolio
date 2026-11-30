@@ -45,7 +45,7 @@ export function IncidentLog() {
                 >
                   <span className="meta text-fg-subtle md:order-none">{id}</span>
                   <span className="col-start-1 md:col-start-auto">
-                    <span className="block font-medium tracking-[-0.01em] text-fg md:text-[1.0625rem]">{c.title}</span>
+                    <span className="block font-medium text-fg md:text-[1.0625rem]">{c.title}</span>
                     <span className="mt-1 block text-sm leading-snug text-fg-muted">
                       <span className="sr-only">Outcome: </span>
                       {c.outcome}
@@ -119,7 +119,7 @@ export function IncidentLog() {
                             >
                               <span
                                 aria-hidden="true"
-                                className="relative z-10 grid size-[1.375rem] place-items-center border border-accent/60 bg-surface font-mono text-[0.625rem] text-accent"
+                                className="relative z-10 grid size-[1.375rem] place-items-center border border-line-strong bg-surface font-mono text-[0.6875rem] text-fg-subtle"
                               >
                                 {String(si + 1).padStart(2, "0")}
                               </span>

@@ -7,7 +7,7 @@ const d = (ms: number) => ({ "--reveal-delay": `${ms}ms` }) as CSSProperties;
 export function About() {
   return (
     <Section id="about">
-      <SectionHeader id="about" title="From the help desk to the systems behind it." meta="Since 2014" />
+      <SectionHeader id="about" title="From the help desk to the systems behind it" meta="Since 2014" />
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
         <figure className="lg:col-span-5">
@@ -40,8 +40,7 @@ export function About() {
 
       <div className="mt-24 grid gap-10 border-t border-line pt-10 sm:mt-28 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <p className="meta flex items-center gap-3 text-fg-subtle" data-reveal="wipe">
-            <span className="crosshair" aria-hidden="true" />
+          <p className="eyebrow text-fg-muted" data-reveal>
             How I work
           </p>
           <h3 className="display mt-6 text-[clamp(1.75rem,1.3rem+1.4vw,2.4rem)] text-fg lg:sticky lg:top-28" data-reveal>
@@ -56,8 +55,8 @@ export function About() {
               data-reveal="left"
               style={d(i * 60)}
             >
-              <span className="meta pt-1.5 text-accent">{String(i + 1).padStart(2, "0")}</span>
-              <h4 className="text-lg font-semibold tracking-[-0.015em] text-fg transition-transform duration-300 ease-out-soft group-hover:translate-x-1">
+              <span className="meta tabular pt-1.5 text-fg-subtle">{String(i + 1).padStart(2, "0")}</span>
+              <h4 className="text-lg font-medium text-fg">
                 {p.title}
               </h4>
               <p className="col-start-2 mt-1.5 leading-relaxed text-fg-muted sm:col-start-auto sm:mt-0">{p.body}</p>

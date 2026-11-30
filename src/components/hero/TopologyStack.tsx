@@ -1,22 +1,47 @@
 "use client";
 
 import { Users } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { topologyLayers, topologyNodes } from "@/content/topology";
 import { cn } from "@/lib/cn";
 import { Frame } from "@/components/ui/Frame";
 
 /**
  * Phone layout of the access topology: one compact row per layer, linked by
- * a rail. A signal traces down the rail layer by layer (the phone stand-in for
- * the desktop pulses). Tap a system to read what it does, right under its layer.
+ * a rail. When it scrolls into view, a signal traces down the rail layer by
+ * layer twice, then rests; each tap replays it once. Tap a system to read what
+ * it does, right under its layer.
  */
 export function TopologyStack() {
   const [selected, setSelected] = useState<string | null>(null);
+  // 0 = not started; each new value remounts the list, restarting the trace.
+  const [run, setRun] = useState(0);
+  const listRef = useRef<HTMLOListElement>(null);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRun((r) => r || 1);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   return (
-    <Frame label="FIG. 01 — Access topology" footer={<span>Tap a system to inspect it</span>}>
-      <ol className="relative px-3 py-1.5">
+    <Frame label="Access topology" footer={<span>Tap a system to see what it does</span>}>
+      <ol
+        key={run}
+        ref={listRef}
+        data-tracing={run === 0 ? undefined : run === 1 ? "" : "once"}
+        className="relative px-3 py-1.5"
+      >
         {topologyLayers.map((layer, li) => {
           const nodes = topologyNodes.filter((n) => n.layer === layer.id).sort((a, b) => a.x - b.x);
           const open = nodes.find((n) => n.id === selected);
@@ -41,7 +66,7 @@ export function TopologyStack() {
                   open ? "border-accent bg-accent" : "border-fg-subtle bg-surface",
                 )}
               />
-              <p className="meta pt-1.5 pl-5 text-[0.625rem] text-fg-subtle">
+              <p className="meta pt-1.5 pl-5 text-[0.6875rem] text-fg-subtle">
                 <span className="text-accent">L{li}</span> {layer.label === "Applications" ? "Apps" : layer.label}
               </p>
               <div className="flex flex-wrap gap-1">
@@ -51,7 +76,10 @@ export function TopologyStack() {
                     type="button"
                     aria-pressed={selected === n.id}
                     aria-controls={detailId}
-                    onClick={() => setSelected((s) => (s === n.id ? null : n.id))}
+                    onClick={() => {
+                      setSelected((s) => (s === n.id ? null : n.id));
+                      setRun((r) => r + 1);
+                    }}
                     className={cn(
                       "trace-chip inline-flex min-h-8 items-center gap-1.5 rounded-[3px] border px-2 text-[0.8125rem] font-medium transition-colors",
                       selected === n.id ? "border-accent bg-accent-soft text-fg" : "border-line-strong bg-surface text-fg-muted",

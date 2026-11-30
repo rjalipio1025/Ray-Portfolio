@@ -23,7 +23,7 @@ export function EndpointPipeline() {
   const pipeline = endpointPipelines[platform];
 
   return (
-    <DiagramFrame label="FIG. 05 — Provisioning pipeline" hint="First boot → compliant">
+    <DiagramFrame label="Provisioning pipeline" hint="First boot → compliant">
       <div
         role="tablist"
         aria-label="Platform"
@@ -86,7 +86,7 @@ export function EndpointPipeline() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "relative z-10 grid size-[1.375rem] place-items-center rounded-full border font-mono text-[0.625rem]",
+                    "relative z-10 grid size-[1.375rem] place-items-center rounded-full border font-mono text-[0.6875rem]",
                     i === pipeline.steps.length - 1
                       ? "border-ok/60 bg-surface text-ok"
                       : "border-line-strong bg-surface text-fg-subtle",
@@ -97,7 +97,7 @@ export function EndpointPipeline() {
                 <div className="min-w-0 pt-px">
                   <p className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
                     <span className="text-sm font-medium text-fg">{step.stage}</span>
-                    <span className="font-mono text-[0.75rem] text-accent">{step.tool}</span>
+                    <span className="font-mono text-[0.75rem] text-fg-subtle">{step.tool}</span>
                   </p>
                   <p className="mt-0.5 text-sm leading-relaxed text-fg-muted">{step.note}</p>
                 </div>

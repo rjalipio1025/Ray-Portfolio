@@ -91,7 +91,7 @@ export function ContactForm() {
   return (
     <form ref={formRef} noValidate onSubmit={onSubmit} className="frame p-5 sm:p-7" aria-labelledby={`${id}-title`}>
       <p className="meta text-fg-subtle">Message · optional</p>
-      <h3 id={`${id}-title`} className="mt-2 text-lg font-semibold tracking-[-0.015em] text-fg">
+      <h3 id={`${id}-title`} className="mt-2 text-lg font-medium text-fg">
         Send a message
       </h3>
       <p className="mt-1 text-sm text-fg-subtle">

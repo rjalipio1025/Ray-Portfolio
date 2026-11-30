@@ -80,11 +80,11 @@ export function MobileMenu({ hrefFor, onHome, activeSection }: Props) {
                     onClick={(e) => onNavigate(e, item.section)}
                     aria-current={activeSection === item.section ? "location" : undefined}
                     className={cn(
-                      "flex items-baseline gap-4 py-4 text-[1.75rem] font-semibold tracking-[-0.03em]",
+                      "flex items-baseline gap-4 py-4 text-[1.75rem] font-medium tracking-[-0.02em]",
                       activeSection === item.section ? "text-fg" : "text-fg-muted",
                     )}
                   >
-                    <span className="font-mono text-xs font-normal tracking-normal text-accent">
+                    <span className="font-mono text-xs font-normal tracking-normal text-fg-subtle">
                       {String(i + 1).padStart(2, "0")}
                     </span>
                     {item.label}

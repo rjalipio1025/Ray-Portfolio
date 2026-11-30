@@ -13,13 +13,13 @@ export function FeaturedProject({ project }: { project: Project }) {
   return (
     <article aria-labelledby={`project-${project.id}-title`}>
       <div className="meta flex flex-wrap items-center gap-x-3 gap-y-2 text-fg-subtle" data-reveal="wipe">
-        <span className="text-accent">Project 01</span>
+        <span className="text-fg-muted">Project 01</span>
         <span aria-hidden="true">·</span>
         <span>Featured case study</span>
         <span aria-hidden="true" className="hidden h-px flex-1 bg-line sm:block" />
         <span className="flex flex-wrap gap-2">
           {project.tags.map((t) => (
-            <span key={t} className="border border-accent/40 px-1.5 py-0.5 text-accent">
+            <span key={t} className="border border-line-strong px-1.5 py-0.5 text-fg-muted">
               {t}
             </span>
           ))}
@@ -43,19 +43,19 @@ export function FeaturedProject({ project }: { project: Project }) {
       <dl className="mt-8 grid border-y border-line md:grid-cols-3 md:divide-x md:divide-line">
         <div className="py-6 md:pr-7" data-reveal style={d(0)}>
           <dt className="meta text-fg-subtle">
-            <span className="text-accent">01</span> Problem
+            <span className="tabular">01</span> Problem
           </dt>
           <dd className="mt-2.5">
-            <p className="text-lg leading-snug font-medium tracking-[-0.015em] text-fg">{featured.problem}</p>
+            <p className="text-lg leading-snug font-medium text-fg">{featured.problem}</p>
             <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-muted">{project.problem}</p>
           </dd>
         </div>
         <div className="border-t border-line py-6 md:border-t-0 md:px-7" data-reveal style={d(90)}>
           <dt className="meta text-fg-subtle">
-            <span className="text-accent">02</span> My contribution
+            <span className="tabular">02</span> My contribution
           </dt>
           <dd className="mt-2.5">
-            <p className="text-lg leading-snug font-medium tracking-[-0.015em] text-fg">Designed and built {featured.solution.replace(/^A /, "a ")}</p>
+            <p className="text-lg leading-snug font-medium text-fg">Designed and built {featured.solution.replace(/^A /, "a ")}</p>
             <p className="mt-2.5 text-[0.9375rem] leading-relaxed text-fg-muted">{project.approach}</p>
           </dd>
         </div>
@@ -64,7 +64,7 @@ export function FeaturedProject({ project }: { project: Project }) {
             <span>03</span> Result
           </dt>
           <dd className="mt-2.5">
-            <p className="text-lg leading-snug font-medium tracking-[-0.015em] text-fg">{project.outcome}</p>
+            <p className="text-lg leading-snug font-medium text-fg">{project.outcome}</p>
           </dd>
         </div>
       </dl>
@@ -72,7 +72,7 @@ export function FeaturedProject({ project }: { project: Project }) {
       {/* Product: real screens, fictional sample data. */}
       <div className="mt-10 grid gap-8 lg:grid-cols-12" data-reveal="scale">
         <div className="min-w-0 lg:col-span-9">
-          <Frame label="FIG. 03 — The product" meta="Real interface · sample data">
+          <Frame label="The product" meta="Real interface · sample data">
             <ProductScreens />
           </Frame>
         </div>
@@ -81,7 +81,7 @@ export function FeaturedProject({ project }: { project: Project }) {
           <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-1">
             {featured.capabilities.map((c) => (
               <li key={c} className="flex items-center gap-2.5 text-[0.9375rem] text-fg">
-                <span aria-hidden="true" className="grid size-4 shrink-0 place-items-center border border-accent/50 text-accent">
+                <span aria-hidden="true" className="grid size-4 shrink-0 place-items-center border border-line-strong text-fg-muted">
                   <Check size={10} strokeWidth={3} />
                 </span>
                 {c}
@@ -100,13 +100,8 @@ export function FeaturedProject({ project }: { project: Project }) {
       </div>
 
       <div className="mt-10" data-reveal="scale">
-        <Frame label="FIG. 04 — Employee lifecycle workflow" meta="8 stages · closed loop" className="spotlight">
-          <div className="relative overflow-hidden">
-            <div aria-hidden="true" className="diagram-grid depth-layer pointer-events-none absolute -inset-4 opacity-50" />
-            <div className="relative">
-              <LifecycleWorkflow />
-            </div>
-          </div>
+        <Frame label="Employee lifecycle workflow" meta="8 stages · closed loop">
+          <LifecycleWorkflow />
         </Frame>
       </div>
 

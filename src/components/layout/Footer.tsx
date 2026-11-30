@@ -12,7 +12,7 @@ export function Footer() {
       <div className="container-page py-12">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-5">
-            <p className="flex items-center gap-2.5 font-semibold tracking-[-0.01em] text-fg">
+            <p className="flex items-center gap-2.5 font-semibold text-fg">
               <LogoMark /> {site.name}
             </p>
             <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-fg-muted">
@@ -55,7 +55,6 @@ export function Footer() {
         </div>
 
         <div className="meta mt-12 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-line pt-6 text-fg-subtle">
-          <span className="crosshair" aria-hidden="true" />
           <span>© {new Date().getFullYear()} {site.name}</span>
           <span aria-hidden="true" className="hidden h-px flex-1 bg-line sm:block" />
           <span>Next.js · TypeScript · Motion</span>
@@ -63,7 +62,6 @@ export function Footer() {
           <Link href="/#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-fg">
             Top <ArrowUp size={12} aria-hidden="true" />
           </Link>
-          <span className="crosshair" aria-hidden="true" />
         </div>
       </div>
     </footer>

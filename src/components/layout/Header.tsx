@@ -69,7 +69,7 @@ export function Header() {
       <div className="container-page flex h-16 items-center justify-between gap-6">
         <SmartLink
           href={onHome ? "#top" : "/"}
-          className="-ml-1 flex items-center gap-2.5 rounded-md px-1 py-1 text-[0.9375rem] font-semibold tracking-[-0.01em] text-fg"
+          className="-ml-1 flex items-center gap-2.5 rounded-md px-1 py-1 text-[0.9375rem] font-semibold text-fg"
           aria-label="Ray Alipio, home"
         >
           <LogoMark />

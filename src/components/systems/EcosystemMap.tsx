@@ -106,7 +106,7 @@ export function EcosystemMap() {
                   <span className={cn("meta", selected ? "text-accent" : "text-fg-subtle")}>D{i + 1}</span>
                   <span
                     className={cn(
-                      "font-medium tracking-[-0.01em] lg:text-lg",
+                      "font-medium lg:text-lg",
                       selected ? "text-fg" : "text-fg-muted group-hover:text-fg",
                     )}
                   >
@@ -133,9 +133,8 @@ export function EcosystemMap() {
 
       <div id="eco-panel" role="tabpanel" aria-labelledby={`eco-tab-${active}`} className="min-w-0" data-reveal="scale">
         <Frame
-          label={`FIG. 02 — System map · ${category.label}`}
-          meta={`${items.length} systems · hub-and-spoke`}
-          className="spotlight"
+          label={`System map · ${category.label}`}
+          meta={`${items.length} systems`}
           footer={
             <>
               <span>Select a node to inspect it</span>
@@ -154,7 +153,6 @@ export function EcosystemMap() {
 
           {/* Map: md and up. */}
           <div className="relative hidden aspect-[16/10] min-h-[26rem] md:block" onKeyDown={onNodeKey}>
-            <div aria-hidden="true" className="diagram-grid absolute inset-0 opacity-60" />
             <svg aria-hidden="true" className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
               <ellipse cx="50" cy="50" rx="37" ry="38" fill="none" stroke="var(--line-strong)" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />
               <ellipse cx="50" cy="50" rx="18" ry="19" fill="none" stroke="var(--line)" vectorEffect="non-scaling-stroke" />
@@ -182,29 +180,24 @@ export function EcosystemMap() {
               </AnimatePresence>
             </svg>
 
-            <span aria-hidden="true" className="meta absolute top-3 left-1/2 -translate-x-1/2 text-fg-subtle">000°</span>
-            <span aria-hidden="true" className="meta absolute right-3 top-1/2 -translate-y-1/2 text-fg-subtle">090°</span>
-            <span aria-hidden="true" className="meta absolute bottom-3 left-1/2 -translate-x-1/2 text-fg-subtle">180°</span>
-            <span aria-hidden="true" className="meta absolute left-3 top-1/2 -translate-y-1/2 text-fg-subtle">270°</span>
-
             {/* Data moving from the hub to the focused system. */}
             {!reduced ? (
               <m.span
                 key={`${active}-${focused.name}`}
                 aria-hidden="true"
-                className="absolute z-10 size-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan shadow-[0_0_10px_2px_var(--accent-soft)]"
+                className="absolute z-10 size-[5px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent"
                 initial={{ left: "50%", top: "50%", opacity: 0 }}
                 animate={{
                   left: ["50%", `${orbit(focusIndex, items.length).x}%`],
                   top: ["50%", `${orbit(focusIndex, items.length).y}%`],
                   opacity: [0, 1, 1, 0],
                 }}
-                transition={{ duration: 1.5, repeat: Infinity, repeatDelay: 0.5, ease: "easeInOut", delay: 0.6 }}
+                transition={{ duration: 1.2, ease: "easeInOut", delay: 0.4 }}
               />
             ) : null}
 
             {/* Hub */}
-            <div className="absolute top-1/2 left-1/2 z-10 grid size-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line-strong bg-surface text-center shadow-[0_0_0_8px_color-mix(in_oklab,var(--surface)_60%,transparent)]">
+            <div className="absolute top-1/2 left-1/2 z-10 grid size-28 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line-strong bg-surface text-center">
               <AnimatePresence mode="wait" initial={false}>
                 <m.div
                   key={category.id}
@@ -214,7 +207,7 @@ export function EcosystemMap() {
                   transition={{ duration: 0.2 }}
                 >
                   <p className="eyebrow text-fg">{category.label}</p>
-                  <p className="meta mt-1 text-accent">{String(items.length).padStart(2, "0")} systems</p>
+                  <p className="meta mt-1 text-fg-subtle">{String(items.length).padStart(2, "0")} systems</p>
                 </m.div>
               </AnimatePresence>
             </div>
@@ -238,9 +231,9 @@ export function EcosystemMap() {
                     exit={{ left: "50%", top: "50%", opacity: 0, scale: 0.6 }}
                     transition={{ ...spring, delay: i * 0.025 }}
                     className={cn(
-                      "absolute z-20 flex min-h-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-2 rounded-[3px] border px-3 py-2 text-left whitespace-nowrap transition-[border-color,box-shadow,background-color] duration-200",
+                      "absolute z-20 flex min-h-10 -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-2 rounded-[3px] border px-3 py-2 text-left whitespace-nowrap transition-[border-color,background-color] duration-200",
                       on
-                        ? "border-accent bg-[color-mix(in_oklab,var(--accent)_14%,var(--surface))] shadow-[0_0_0_3px_var(--accent-soft),0_0_24px_-6px_var(--accent)]"
+                        ? "border-accent bg-surface-2"
                         : "border-line-strong bg-surface hover:border-accent/60 hover:bg-surface-2",
                     )}
                   >
@@ -254,7 +247,7 @@ export function EcosystemMap() {
                     />
                     <span className="flex flex-col">
                       <span className="text-[0.8125rem] leading-none font-medium text-fg">{item.name}</span>
-                      <span className="meta mt-1 text-[0.5625rem] leading-none text-fg-subtle">{item.role}</span>
+                      <span className="meta mt-1 text-[0.6875rem] leading-none text-fg-subtle">{item.role}</span>
                     </span>
                   </m.button>
                 );
@@ -299,8 +292,8 @@ export function EcosystemMap() {
                 className="grid gap-x-8 gap-y-3 md:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] xl:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto]"
               >
                 <div>
-                  <p className="text-lg font-semibold tracking-[-0.02em] text-fg">{focused.name}</p>
-                  <p className="meta mt-1 text-accent">{focused.role}</p>
+                  <p className="text-lg font-medium text-fg">{focused.name}</p>
+                  <p className="meta mt-1 text-fg-subtle">{focused.role}</p>
                 </div>
                 <p className="leading-relaxed text-fg-muted">{focused.description}</p>
                 <p className="meta self-start justify-self-start border border-line px-2 py-1 text-fg-subtle md:col-start-2 xl:col-start-auto">{contextLabel[focused.context]}</p>

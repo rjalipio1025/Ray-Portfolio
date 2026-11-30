@@ -5,8 +5,9 @@
 @custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
 
 /* ─── Design tokens ─────────────────────────────────────────────────────────
-   Dark is the flagship: near-black, graphite and deep navy with one
-   electric-blue accent. Light is warm white with deep navy type.            */
+   Dark is the flagship: a blue-black ink ramp with one sky-blue accent,
+   kept for selection, the primary action and the trace. Light is warm
+   white with deep navy type.                                                */
 
 :root,
 [data-theme="dark"] {
@@ -23,21 +24,14 @@
   --accent-strong: #6ccbff;
   --accent-fg: #021220;
   --accent-soft: rgb(58 184 255 / 0.12);
-  --cyan: #74e4f3;
-  --violet: #8b7cff;
   --ok: #3dd68c;
   /* Fleet OS colors: blue vs amber, distinguishable for common color-vision deficiencies. */
   --mac: #3ab8ff;
   --win: #f5a524;
   --on-mac: #021220;
   --on-win: #1f1300;
-  --grid: rgb(148 163 184 / 0.045);
-  --tick: rgb(160 175 200 / 0.42);
-  --glow: rgb(58 184 255 / 0.11);
   --highlight: rgb(255 255 255 / 0.04);
   --backdrop: rgb(2 4 8 / 0.72);
-  --noise-opacity: 0.06;
-  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cpath d='M91.5 96h9M96 91.5v9' stroke='rgba(170,185,210,0.28)' stroke-width='1'/%3E%3C/svg%3E");
   color-scheme: dark;
 }
 
@@ -55,20 +49,13 @@
   --accent-strong: #0d47ad;
   --accent-fg: #ffffff;
   --accent-soft: rgb(18 87 208 / 0.08);
-  --cyan: #0b7f94;
-  --violet: #5b4bd1;
   --ok: #157347;
   --mac: #1257d0;
   --win: #b45309;
   --on-mac: #ffffff;
   --on-win: #ffffff;
-  --grid: rgb(11 21 48 / 0.05);
-  --tick: rgb(11 21 48 / 0.32);
-  --glow: rgb(18 87 208 / 0.07);
   --highlight: rgb(255 255 255 / 0.85);
   --backdrop: rgb(11 21 48 / 0.3);
-  --noise-opacity: 0.045;
-  --cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='192'%3E%3Cpath d='M91.5 96h9M96 91.5v9' stroke='rgba(11,21,48,0.22)' stroke-width='1'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -86,8 +73,6 @@
   --color-accent-strong: var(--accent-strong);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
-  --color-cyan: var(--cyan);
-  --color-violet: var(--violet);
   --color-ok: var(--ok);
   --color-mac: var(--mac);
   --color-win: var(--win);
@@ -132,18 +117,6 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Film grain: fixed, behind content, never intercepts pointer events. */
-  body::after {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    opacity: var(--noise-opacity);
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
-  }
-
   ::selection {
     background: color-mix(in oklab, var(--accent) 32%, transparent);
     color: var(--fg);
@@ -170,21 +143,18 @@
   }
 }
 
-/* Section identifiers, metadata and system labels. */
+/* Section identifiers: small sans, sentence case. */
 @utility eyebrow {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+}
+
+/* Metadata, system labels and figures: mono, sentence case, normal tracking. */
+@utility meta {
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-@utility meta {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  line-height: 1rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 @utility tabular {
@@ -192,30 +162,10 @@
 }
 
 @utility display {
-  font-weight: 600;
-  letter-spacing: -0.045em;
+  font-weight: 500;
+  letter-spacing: -0.035em;
   line-height: 0.98;
   text-wrap: balance;
-}
-
-/* ─── Schematic backdrop ─────────────────────────────────────────────────
-   A 48px grid with registration crosses every 192px, at very low contrast. */
-
-.schematic-bg {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    var(--cross),
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size:
-    192px 192px,
-    48px 48px,
-    48px 48px;
-  background-position: -96px -96px, -1px -1px, -1px -1px;
-  mask-image: linear-gradient(to bottom, #000 0, #000 calc(100% - 20rem), transparent);
 }
 
 /* Windows marks carry a hatch so the OS split never depends on color alone. */
@@ -223,89 +173,12 @@
   background-image: repeating-linear-gradient(135deg, rgb(0 0 0 / 0.22) 0 2px, transparent 2px 5px);
 }
 
-.hero-glow {
-  background: radial-gradient(closest-side, var(--glow), transparent);
-}
-
-/* Schematic frame: hairline border with registration ticks on every corner. */
+/* Frame: a raised surface with a hairline border. */
 .frame {
   position: relative;
   border: 1px solid var(--line);
   background: color-mix(in oklab, var(--surface) 70%, transparent);
   box-shadow: inset 0 1px 0 var(--highlight);
-}
-
-.frame::before {
-  --t: var(--tick);
-  content: "";
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--t), var(--t)) top left / 12px 1px no-repeat,
-    linear-gradient(var(--t), var(--t)) top left / 1px 12px no-repeat,
-    linear-gradient(var(--t), var(--t)) top right / 12px 1px no-repeat,
-    linear-gradient(var(--t), var(--t)) top right / 1px 12px no-repeat,
-    linear-gradient(var(--t), var(--t)) bottom left / 12px 1px no-repeat,
-    linear-gradient(var(--t), var(--t)) bottom left / 1px 12px no-repeat,
-    linear-gradient(var(--t), var(--t)) bottom right / 12px 1px no-repeat,
-    linear-gradient(var(--t), var(--t)) bottom right / 1px 12px no-repeat;
-}
-
-/* Small registration cross used on section rules. */
-.crosshair {
-  position: relative;
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  flex: none;
-}
-
-.crosshair::before,
-.crosshair::after {
-  content: "";
-  position: absolute;
-  background: var(--tick);
-}
-
-.crosshair::before {
-  left: 4px;
-  top: 0;
-  width: 1px;
-  height: 9px;
-}
-
-.crosshair::after {
-  top: 4px;
-  left: 0;
-  width: 9px;
-  height: 1px;
-}
-
-/* Grid inside diagrams; brightens under a fine pointer (cursor-reactive). */
-.diagram-grid {
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
-
-.diagram-spot {
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 70%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease-state);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover .diagram-spot {
-    opacity: 1;
-  }
-}
-
-/* Depth: background layers drift a few pixels against the cursor. */
-.depth-layer {
-  transform: translate3d(calc(var(--px, 0) * -7px), calc(var(--py, 0) * -7px), 0);
-  transition: transform 0.6s var(--ease-out-soft);
 }
 
 /* ─── Navigation underline ──────────────────────────────────────────────── */
@@ -359,27 +232,6 @@
   }
 }
 
-@keyframes unclip-down {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes ping {
-  0% {
-    transform: scale(1);
-    opacity: 0.55;
-  }
-  80%,
-  100% {
-    transform: scale(2.4);
-    opacity: 0;
-  }
-}
-
 @keyframes travel {
   0% {
     offset-distance: 0%;
@@ -393,23 +245,6 @@
   }
   100% {
     offset-distance: 100%;
-    opacity: 0;
-  }
-}
-
-@keyframes drop {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(0, 100cqh, 0);
     opacity: 0;
   }
 }
@@ -431,127 +266,22 @@
   animation-delay: var(--d, 0ms);
 }
 
-.animate-unclip {
-  animation: unclip-down 1.6s var(--ease-out-soft) both;
-  animation-delay: var(--d, 0ms);
-}
-
-.animate-ping-slow {
-  animation: ping 2.6s var(--ease-out-soft) infinite;
-}
-
 .page-enter {
   animation: fade 0.32s var(--ease-out-soft) both;
 }
 
 /* Scroll reveals are armed only once the observer runs, so the page is fully
-   visible without JavaScript. Variants keep transitions intentional per section. */
+   visible without JavaScript. Every variant is the same short fade and rise. */
 [data-reveal-armed] [data-reveal] {
   transition:
-    opacity 0.9s var(--ease-out-soft),
-    transform 0.9s var(--ease-out-soft),
-    clip-path 1.1s var(--ease-out-soft);
+    opacity 0.6s var(--ease-out-soft),
+    transform 0.6s var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 [data-reveal-armed] [data-reveal]:not([data-revealed]) {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
-}
-
-[data-reveal-armed] [data-reveal="left"]:not([data-revealed]) {
-  transform: translate3d(-28px, 0, 0);
-}
-
-[data-reveal-armed] [data-reveal="right"]:not([data-revealed]) {
-  transform: translate3d(28px, 0, 0);
-}
-
-[data-reveal-armed] [data-reveal="scale"]:not([data-revealed]) {
-  transform: scale(0.97);
-}
-
-[data-reveal-armed] [data-reveal="fade"]:not([data-revealed]) {
-  transform: none;
-}
-
-/* Line rise: the observed element is the overflow-hidden mask; its child
-   slides up into view (a fully clipped element can't be observed itself). */
-[data-reveal-armed] [data-reveal="rise"]:not([data-revealed]) {
-  opacity: 1;
-  transform: none;
-}
-
-[data-reveal-armed] [data-reveal="rise"] > * {
-  transition: transform 1s var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-[data-reveal-armed] [data-reveal="rise"]:not([data-revealed]) > * {
-  transform: translate3d(0, 108%, 0);
-}
-
-/* Left-to-right wipe, like a scan line passing. */
-[data-reveal-armed] [data-reveal="wipe"]:not([data-revealed]) {
-  opacity: 1;
-  transform: none;
-  clip-path: inset(0 100% 0 0);
-}
-
-[data-reveal-armed] [data-reveal="wipe"][data-revealed] {
-  clip-path: inset(0 0 0 0);
-}
-
-/* "moving." in the hero: a faint rule with a light passing along it. */
-.moving-line::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0.15em;
-  bottom: -0.08em;
-  height: 1px;
-  background:
-    linear-gradient(90deg, transparent, var(--cyan), transparent) 0 0 / 35% 100% no-repeat,
-    color-mix(in oklab, var(--accent) 35%, transparent);
-  animation: sweep 3.4s var(--ease-state) 1.2s infinite;
-}
-
-@keyframes sweep {
-  from {
-    background-position: -40% 0, 0 0;
-  }
-  to {
-    background-position: 140% 0, 0 0;
-  }
-}
-
-/* ─── Cursor spotlight on panels (fine pointers only) ───────────────────── */
-
-.spotlight {
-  position: relative;
-  isolation: isolate;
-}
-
-.spotlight::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(
-    360px circle at var(--mx, 50%) var(--my, 50%),
-    color-mix(in oklab, var(--accent) 8%, transparent),
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity 0.3s var(--ease-state);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .spotlight:hover::after {
-    opacity: 1;
-  }
+  transform: translate3d(0, 12px, 0);
 }
 
 /* ─── Topology ──────────────────────────────────────────────────────────── */
@@ -582,13 +312,13 @@
   width: 5px;
   height: 5px;
   border-radius: 9999px;
-  background: var(--cyan);
-  box-shadow: 0 0 10px 2px color-mix(in oklab, var(--accent) 55%, transparent);
+  background: var(--accent);
   offset-anchor: center;
   offset-rotate: 0deg;
   opacity: 0;
   pointer-events: none;
-  animation: travel var(--dur, 5s) linear var(--delay, 0s) infinite;
+  /* Trace, then rest: each pulse walks its path twice, then the diagram is still. */
+  animation: travel var(--dur, 5s) linear var(--delay, 0s) 2;
 }
 
 [data-paused] .pulse,
@@ -600,33 +330,44 @@
   opacity: 0 !important;
 }
 
-.spine-pulse {
-  animation: drop 3.6s linear infinite;
-}
-
 /*
  * Phone topology: a signal walks down the layers, one 0.45s step per layer in a
  * 6.5s cycle (a step is ~7% of the cycle). Each row is delayed by its index, so
- * markers light the moment the rail above them finishes filling. Keyframes leave
- * out from/to, so a tapped (selected) node keeps its own colors in between.
+ * markers light the moment the rail above them finishes filling. It runs only
+ * under [data-tracing] (set when the diagram comes into view, or on a tap) and
+ * plays twice, then rests. Keyframes leave out from/to, so a tapped (selected)
+ * node keeps its own colors in between.
  */
 .trace-seg::after {
   content: "";
   position: absolute;
   inset: 0;
   background: var(--accent);
-  box-shadow: 0 0 6px color-mix(in oklab, var(--accent) 70%, transparent);
   transform-origin: top;
-  animation: trace-fill 6.5s linear calc(var(--i) * 0.45s) infinite both;
+  transform: scaleY(0);
+}
+
+[data-tracing] .trace-seg::after {
+  animation: trace-fill 6.5s linear calc(var(--i) * 0.45s) 2 both;
 }
 
 .trace-node {
   z-index: 1;
-  animation: trace-node 6.5s var(--ease-state) calc(var(--i) * 0.45s) infinite;
 }
 
-.trace-chip {
-  animation: trace-chip 6.5s var(--ease-state) calc(var(--i) * 0.45s) infinite;
+[data-tracing] .trace-node {
+  animation: trace-node 6.5s var(--ease-state) calc(var(--i) * 0.45s) 2;
+}
+
+[data-tracing] .trace-chip {
+  animation: trace-chip 6.5s var(--ease-state) calc(var(--i) * 0.45s) 2;
+}
+
+/* A tap replays the trace once. */
+[data-tracing="once"] .trace-seg::after,
+[data-tracing="once"] .trace-node,
+[data-tracing="once"] .trace-chip {
+  animation-iteration-count: 1;
 }
 
 @keyframes trace-fill {
@@ -651,7 +392,6 @@
   70% {
     border-color: var(--accent);
     background-color: var(--accent);
-    box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 22%, transparent);
   }
 }
 
@@ -726,18 +466,6 @@ dialog.ui-dialog .mobile-menu-item {
   }
 }
 
-/* ─── Side rail (≥1440px): scroll telemetry in the margin ───────────────── */
-
-.side-rail {
-  display: none;
-}
-
-@media (width >= 90rem) {
-  .side-rail {
-    display: flex;
-  }
-}
-
 /* ─── Reduced motion: keep feedback, drop movement ─────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
@@ -753,9 +481,7 @@ dialog.ui-dialog .mobile-menu-item {
   }
 
   .pulse,
-  .spine-pulse,
-  .trace-seg::after,
-  .animate-ping-slow {
+  .trace-seg::after {
     display: none;
   }
 
@@ -764,15 +490,9 @@ dialog.ui-dialog .mobile-menu-item {
     animation: none !important;
   }
 
-  .moving-line::after {
-    animation: none;
-  }
-
-  [data-reveal-armed] [data-reveal]:not([data-revealed]),
-  [data-reveal-armed] [data-reveal="rise"]:not([data-revealed]) > * {
+  [data-reveal-armed] [data-reveal]:not([data-revealed]) {
     opacity: 1;
     transform: none;
-    clip-path: none;
   }
 }
 
@@ -810,11 +530,6 @@ dialog.ui-dialog .mobile-menu-item {
   body {
     background: #fff !important;
     color: #0b1220 !important;
-  }
-
-  body::after,
-  .schematic-bg {
-    display: none !important;
   }
 
   .no-print {

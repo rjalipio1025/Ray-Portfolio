@@ -4,12 +4,11 @@ import type { ReactNode } from "react";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { CopyEmail } from "@/components/contact/CopyEmail";
 import { GitHubIcon, LinkedInIcon } from "@/components/ui/icons";
-import { Magnetic } from "@/components/ui/Magnetic";
 import { sectionIndex } from "@/content/navigation";
 import { site } from "@/content/site";
 import { contactEmail, getSocial } from "@/content/socialLinks";
 
-const headline = ["Let's", "keep", "your", "systems", "moving."];
+const headline = "Let's keep your systems moving";
 
 export function Contact() {
   const linkedin = getSocial("linkedin");
@@ -23,39 +22,28 @@ export function Contact() {
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative scroll-mt-[-1rem] overflow-hidden pt-20 pb-20 sm:pt-24 lg:scroll-mt-[-2rem] lg:pt-28 lg:pb-28">
-      <div aria-hidden="true" className="hero-glow pointer-events-none absolute -bottom-72 left-1/2 h-[46rem] w-[60rem] max-w-none -translate-x-1/2" />
-      <div className="container-page relative">
-        <div className="meta flex items-center gap-3 text-fg-subtle" data-reveal="wipe">
-          <span className="crosshair" aria-hidden="true" />
-          <span className="text-accent">{entry.code}</span>
-          <span aria-hidden="true">/</span>
-          <span>{entry.label}</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-line" />
-          <span className="hidden sm:inline">Open to IT operations, endpoint and identity roles</span>
-          <span className="crosshair" aria-hidden="true" />
+      <div className="container-page">
+        <div className="flex items-baseline justify-between gap-4 border-b border-line pb-3" data-reveal>
+          <p className="eyebrow flex items-baseline gap-3 text-fg-muted">
+            <span className="meta tabular text-fg-subtle">{entry.code}</span>
+            {entry.label}
+          </p>
+          <p className="meta hidden text-fg-subtle sm:block">Open to IT operations, endpoint and identity roles</p>
         </div>
 
-        <h2 id="contact-title" className="display mt-8 max-w-[14ch] text-[clamp(2.6rem,1.6rem+4vw,5.5rem)] leading-[0.95] text-fg outline-none">
-          {headline.map((word, i) => (
-            <span key={word}>
-              <span
-                className="inline-block overflow-hidden pb-[0.08em] align-bottom"
-                data-reveal="rise"
-                style={{ ["--reveal-delay" as string]: `${i * 70}ms` }}
-              >
-                <span className={i === headline.length - 1 ? "inline-block text-accent" : "inline-block"}>{word}</span>
-              </span>
-              {i < headline.length - 1 ? " " : null}
-            </span>
-          ))}
+        <h2
+          id="contact-title"
+          className="display mt-8 max-w-[14ch] text-[clamp(2.6rem,1.6rem+4vw,5.5rem)] leading-[0.95] text-fg outline-none"
+          data-reveal
+        >
+          {headline}
         </h2>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5" data-reveal="left">
             <p className="meta text-fg-subtle">Email · fastest way to reach me</p>
             <div className="mt-3 flex flex-wrap items-center gap-3">
-              <Magnetic>
-                <a
+              <a
                   href={`mailto:${contactEmail}`}
                   className="group/mail inline-flex items-center gap-2 text-[clamp(1.2rem,1rem+0.9vw,1.6rem)] font-medium tracking-[-0.02em] break-all text-fg decoration-accent underline-offset-[6px] hover:underline"
                 >
@@ -63,10 +51,9 @@ export function Contact() {
                   <ArrowUpRight
                     size={20}
                     aria-hidden="true"
-                    className="shrink-0 text-accent transition-transform duration-200 group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5"
+                    className="shrink-0 text-fg-subtle transition-colors duration-150 group-hover/mail:text-fg"
                   />
                 </a>
-              </Magnetic>
               <CopyEmail />
             </div>
 
@@ -95,7 +82,7 @@ export function Contact() {
             {/* Résumé */}
             <div id="resume" className="frame mt-10 p-5">
               <p className="meta text-fg-subtle">Resume · 2 pages</p>
-              <p className="mt-2 text-lg font-medium tracking-[-0.01em] text-fg">The short version, ready for an ATS or a printer.</p>
+              <p className="mt-2 text-lg font-medium text-fg">The short version, ready for an ATS or a printer</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 <a
                   href={site.resume.pdf}

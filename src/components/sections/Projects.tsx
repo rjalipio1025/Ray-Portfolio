@@ -27,11 +27,9 @@ export function Projects() {
       <FeaturedProject project={featured} />
 
       <div className="mt-20 sm:mt-24">
-        <div className="meta mb-8 flex items-center gap-3 text-fg-subtle" data-reveal="wipe">
-          <span className="crosshair" aria-hidden="true" />
-          <span>Case index</span>
-          <span aria-hidden="true" className="h-px flex-1 bg-line" />
-          <span>Projects 02–{String(projects.length).padStart(2, "0")}</span>
+        <div className="mb-8 flex items-baseline justify-between gap-4 border-b border-line pb-3" data-reveal>
+          <p className="eyebrow text-fg-muted">More case studies</p>
+          <p className="meta text-fg-subtle">Projects 02–{String(projects.length).padStart(2, "0")}</p>
         </div>
         <ProjectIndex
           items={rest.map((project, i) => ({

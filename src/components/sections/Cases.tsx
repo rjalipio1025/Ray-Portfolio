@@ -20,16 +20,15 @@ export function Cases() {
       <div className="mt-16 sm:mt-20">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-5">
-            <p className="meta flex items-center gap-3 text-fg-subtle" data-reveal="wipe">
-              <span className="crosshair" aria-hidden="true" />
+            <p className="eyebrow text-fg-muted" data-reveal>
               Method · same order, every incident
             </p>
             <h3 className="display mt-6 text-[clamp(1.85rem,1.3rem+1.8vw,2.75rem)] text-fg" data-reveal>
-              Seven steps from triage to prevention.
+              Seven steps from triage to prevention
             </h3>
           </div>
           <blockquote
-            className="border-l border-accent pl-6 text-[clamp(1.15rem,1rem+0.5vw,1.4rem)] leading-snug font-medium tracking-[-0.015em] text-balance text-fg-muted lg:col-span-6 lg:col-start-7"
+            className="border-l border-accent pl-6 text-[clamp(1.15rem,1rem+0.5vw,1.4rem)] leading-snug font-medium text-balance text-fg-muted lg:col-span-6 lg:col-start-7"
             data-reveal="right"
           >
             “{troubleshootingPrinciple}”
@@ -52,8 +51,8 @@ export function Cases() {
                 aria-hidden="true"
                 className={
                   i === processSteps.length - 1
-                    ? "relative z-10 grid size-[1.375rem] place-items-center border border-ok bg-bg font-mono text-[0.625rem] text-ok"
-                    : "relative z-10 grid size-[1.375rem] place-items-center border border-line-strong bg-bg font-mono text-[0.625rem] text-fg-subtle transition-colors duration-200 group-hover:border-accent group-hover:text-accent"
+                    ? "relative z-10 grid size-[1.375rem] place-items-center border border-ok bg-bg font-mono text-[0.6875rem] text-ok"
+                    : "relative z-10 grid size-[1.375rem] place-items-center border border-line-strong bg-bg font-mono text-[0.6875rem] text-fg-subtle transition-colors duration-200 group-hover:border-accent group-hover:text-accent"
                 }
               >
                 {String(i + 1).padStart(2, "0")}

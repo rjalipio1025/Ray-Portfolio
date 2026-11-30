@@ -13,7 +13,7 @@ function PlatformCoverage() {
   return (
     <div className="mt-9" data-reveal="wipe" style={d(120)}>
       <p className="meta text-fg-subtle">
-        <span className="text-accent">▸</span> Platforms supported
+        Platforms supported
       </p>
       <ul className="mt-3 border-t border-line">
         {platformsSupported.map((p) => (
@@ -33,7 +33,7 @@ function StatRow({ id, visual, delay = 0 }: { id: string; visual: ReactNode; del
   return (
     <div className="py-7 lg:pl-10" data-reveal="right" style={d(delay)}>
       <p className="meta text-fg-subtle">
-        <span className="text-accent">▸</span> {s.meta}
+        {s.meta}
       </p>
       <div className="mt-3 flex items-end gap-5">
         <p className="display tabular text-[clamp(2.75rem,2.2rem+1.8vw,3.75rem)] leading-[0.85] text-fg">
@@ -91,7 +91,7 @@ function RolePath() {
     <ol className="grid grid-cols-2 gap-x-6 gap-y-2.5 sm:grid-cols-4 lg:grid-cols-2" aria-label="Roles">
       {path.map((r) => (
         <li key={r.id} className="text-sm leading-snug">
-          <span className="meta block text-accent">{r.start.slice(0, 4)}</span>
+          <span className="meta tabular block text-fg-subtle">{r.start.slice(0, 4)}</span>
           <span className="text-fg">{r.company}</span>
         </li>
       ))}
@@ -105,7 +105,7 @@ export function Scale() {
     <Section id="scale">
       <SectionHeader
         id="scale"
-        title="Twelve years, at a glance."
+        title="Twelve years at a glance"
         intro="Four enterprise roles, the platforms I administer and the operating systems I support. Windows has been part of every role since 2014."
         meta="Since 2014"
       />
@@ -113,14 +113,14 @@ export function Scale() {
       <div className="grid border-t border-line lg:grid-cols-12">
         <div className="pt-8 pb-10 lg:col-span-7 lg:border-r lg:border-line lg:pr-12" data-reveal="fade">
           <p className="meta text-fg-subtle">
-            <span className="text-accent">▸</span> {years.meta}
+            {years.meta}
           </p>
           <div className="mt-4 flex flex-wrap items-end gap-x-6 gap-y-3">
             <p className="display tabular text-[clamp(4.25rem,2.8rem+5vw,7.5rem)] leading-[0.82] text-fg">
               <CountUp value={years.value} suffix={years.suffix} duration={1400} />
             </p>
             <div className="pb-1">
-              <p className="text-xl font-medium tracking-[-0.01em] text-fg">{years.label}</p>
+              <p className="text-xl font-medium text-fg">{years.label}</p>
               <p className="mt-1 max-w-[36ch] text-fg-muted">{years.detail}</p>
             </div>
           </div>

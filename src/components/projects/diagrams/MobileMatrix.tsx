@@ -20,7 +20,7 @@ export function MobileMatrix() {
   const { rows, columns, cells } = mobileMatrix;
 
   return (
-    <DiagramFrame label="FIG. 07 — Ownership × platform" hint="Toggle the boundary">
+    <DiagramFrame label="Ownership × platform" hint="Toggle the boundary">
       <div role="group" aria-label="View" className="grid grid-cols-2 gap-1 rounded-[4px] border border-line bg-surface-2/50 p-1">
         {views.map((v) => (
           <button
@@ -61,8 +61,8 @@ export function MobileMatrix() {
               const cell = cells[`${row}|${col}` as keyof typeof cells];
               const items = cell[view];
               return (
-                <div key={col} className="spotlight rounded-[4px] border border-line bg-surface-2/40 p-4">
-                  <p className="eyebrow mb-1 text-[0.625rem] text-fg-subtle sm:hidden">
+                <div key={col} className="rounded-[4px] border border-line bg-surface-2/40 p-4">
+                  <p className="meta mb-1 text-fg-subtle sm:hidden">
                     {row} · {col}
                   </p>
                   <p className="text-sm font-medium text-fg">{cell.model}</p>
@@ -77,9 +77,9 @@ export function MobileMatrix() {
                       {items.map((item) => (
                         <li key={item} className="flex gap-2 text-[0.8125rem] leading-snug text-fg-muted">
                           {view === "manages" ? (
-                            <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0 text-accent" />
+                            <Check size={13} aria-hidden="true" className="mt-0.5 shrink-0 text-fg-subtle" />
                           ) : (
-                            <Lock size={12} aria-hidden="true" className="mt-0.5 shrink-0 text-violet" />
+                            <Lock size={12} aria-hidden="true" className="mt-0.5 shrink-0 text-fg-subtle" />
                           )}
                           {item}
                         </li>

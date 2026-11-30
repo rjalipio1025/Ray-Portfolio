@@ -4,10 +4,8 @@ import { GeistSans } from "geist/font/sans";
 import { CommandPalette } from "@/components/command/CommandPalette";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { SideRail } from "@/components/layout/SideRail";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { RevealObserver } from "@/components/providers/RevealObserver";
-import { SpotlightTracker } from "@/components/providers/SpotlightTracker";
 import { site } from "@/content/site";
 import { themeBootstrapScript } from "@/lib/theme-script";
 import "./globals.css";
@@ -84,7 +82,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       {/* Extensions such as Grammarly add attributes to <body> before React hydrates. */}
       <body className="min-h-dvh bg-bg text-fg" suppressHydrationWarning>
-        <div aria-hidden="true" className="schematic-bg" />
         <a
           href="#main"
           className="sr-only z-[60] rounded-lg bg-accent px-4 py-2.5 font-medium text-accent-fg focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
@@ -97,11 +94,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </main>
           <Footer />
-          <SideRail />
           <CommandPalette />
         </MotionProvider>
         <RevealObserver />
-        <SpotlightTracker />
       </body>
     </html>
   );

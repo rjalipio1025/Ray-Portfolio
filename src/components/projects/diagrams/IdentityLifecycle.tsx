@@ -40,7 +40,7 @@ export function IdentityLifecycle() {
   }
 
   return (
-    <DiagramFrame label="FIG. 06 — Joiner · Mover · Leaver" hint="Access follows groups">
+    <DiagramFrame label="Joiner · mover · leaver" hint="Access follows groups">
       <ol className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-[0.75rem]" aria-label="How access is granted">
         {flow.map((f, i) => (
           <li key={f} className="flex items-center gap-2">
@@ -92,7 +92,7 @@ export function IdentityLifecycle() {
                       <span
                         aria-hidden="true"
                         className={cn(
-                          "mt-px grid size-4 shrink-0 place-items-center rounded border font-mono text-[0.5625rem] transition-colors duration-200",
+                          "mt-px grid size-4 shrink-0 place-items-center rounded border font-mono text-[0.6875rem] transition-colors duration-200",
                           done ? "border-ok bg-ok text-bg" : "border-line-strong text-fg-subtle",
                         )}
                       >
