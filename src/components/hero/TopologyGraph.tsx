@@ -177,7 +177,7 @@ export function TopologyGraph() {
         }}
         data-active={activeId ? "" : undefined}
         data-paused={visible ? undefined : ""}
-        className="relative mx-4 my-2 overflow-hidden select-none sm:mx-6"
+        className="@container relative mx-4 my-2 overflow-hidden select-none sm:mx-6"
         style={{ height: HEIGHT }}
       >
         {/* Links: drawn in a 1000-wide space so they render on the server too. */}
@@ -249,7 +249,7 @@ export function TopologyGraph() {
               onBlur={() => setHovered(null)}
               onClick={() => setPinned((p) => (p === node.id ? null : node.id))}
               className={cn(
-                "group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[3px] border bg-surface px-2.5 py-1.5 text-left whitespace-nowrap transition-[opacity,border-color,background-color] duration-200",
+                "group absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center gap-2 rounded-[3px] border bg-surface px-2.5 py-1.5 text-left whitespace-nowrap @max-[34rem]:gap-1.5 @max-[34rem]:px-2 transition-[opacity,border-color,background-color] duration-200",
                 "border-line-strong hover:border-fg-subtle",
                 "data-[state=active]:border-accent data-[state=active]:bg-surface-2",
                 "data-[state=dim]:opacity-40",
@@ -268,7 +268,8 @@ export function TopologyGraph() {
               )}
               <span className="flex flex-col">
                 <span className="text-[0.78rem] leading-none font-medium text-fg">{node.label}</span>
-                <span className="meta mt-1 text-[0.6875rem] leading-none text-fg-subtle">{node.role}</span>
+                {/* Roles need ~34rem of canvas at 11px; narrower, the inspector shows them instead. */}
+                <span className="meta mt-1 text-[0.6875rem] leading-none text-fg-subtle @max-[34rem]:hidden">{node.role}</span>
               </span>
               <span id={`topo-d-${node.id}`} hidden>
                 {layerLabel} layer. {node.description}
